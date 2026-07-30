@@ -1,0 +1,1902 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CM Accounting Solutions</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #f8f9fa;
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        z-index: 1000;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 2px solid white;
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+      }
+
+      .whatsapp-float .tooltip {
+        visibility: hidden;
+        width: 180px;
+        background: rgba(0, 0, 0, 0.8);
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 8px 12px;
+        position: absolute;
+        right: 70px;
+        bottom: 15px;
+        font-size: 14px;
+        font-weight: 400;
+        opacity: 0;
+        transition: opacity 0.3s;
+        backdrop-filter: blur(10px);
+      }
+
+      .whatsapp-float:hover .tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .navbar {
+        background: rgba(26, 42, 58, 0.92);
+        padding: 18px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        box-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+        flex-wrap: wrap;
+        backdrop-filter: blur(15px);
+        border-bottom: 2px solid rgba(241, 196, 15, 0.15);
+        transition: all 0.3s ease;
+      }
+
+      .navbar.scrolled {
+        background: rgba(26, 42, 58, 0.98);
+        padding: 12px 5%;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .nav-logo .logo-img {
+        height: 55px;
+        width: auto;
+        border-radius: 12px;
+        object-fit: contain;
+        background: white;
+        padding: 4px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .nav-logo .logo-img:hover {
+        transform: scale(1.05) rotate(-2deg);
+      }
+
+      .nav-logo h1 {
+        color: #fff;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+
+      .nav-logo h1 span {
+        color: #f1c40f;
+        text-shadow: 0 0 20px rgba(241, 196, 15, 0.2);
+      }
+
+      .nav-logo .sub-name {
+        color: #aab8c5;
+        font-size: 14px;
+        font-weight: 300;
+        margin-left: 5px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: #ecf0f1;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 400;
+        transition: 0.3s;
+        padding: 5px 0;
+        border-bottom: 2px solid transparent;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #f1c40f;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover {
+        color: #f1c40f;
+      }
+
+      .nav-contact {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .nav-contact .whatsapp-link,
+      .nav-contact .call-link {
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+        padding: 8px 18px;
+        border-radius: 30px;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .nav-contact .whatsapp-link {
+        background: #25d366;
+        color: white;
+      }
+
+      .nav-contact .whatsapp-link:hover {
+        background: #1ebe5c;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      }
+
+      .nav-contact .call-link {
+        background: #3498db;
+      }
+
+      .nav-contact .call-link:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .hamburger span {
+        width: 28px;
+        height: 3px;
+        background: #fff;
+        border-radius: 3px;
+        transition: 0.3s;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+
+      .banner {
+        width: 100%;
+        min-height: 90vh;
+        background: linear-gradient(
+          135deg,
+          #0a141e 0%,
+          #1a2a3a 40%,
+          #2c3e50 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        position: relative;
+        padding: 60px 20px;
+        overflow: hidden;
+      }
+
+      .banner::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(241, 196, 15, 0.08) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 50%,
+            rgba(52, 152, 219, 0.08) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 50% 100%,
+            rgba(241, 196, 15, 0.05) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 50% 0%,
+            rgba(46, 204, 113, 0.05) 0%,
+            transparent 50%
+          );
+        animation: rotateBackground 40s linear infinite;
+        z-index: 1;
+      }
+
+      @keyframes rotateBackground {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        animation: floatParticle 15s infinite ease-in-out;
+      }
+
+      .particle:nth-child(1) {
+        width: 80px;
+        height: 80px;
+        top: 10%;
+        left: 5%;
+        animation-delay: 0s;
+        animation-duration: 18s;
+        background: rgba(241, 196, 15, 0.12);
+      }
+
+      .particle:nth-child(2) {
+        width: 120px;
+        height: 120px;
+        bottom: 15%;
+        right: 8%;
+        animation-delay: 2s;
+        animation-duration: 22s;
+        background: rgba(52, 152, 219, 0.08);
+      }
+
+      .particle:nth-child(3) {
+        width: 60px;
+        height: 60px;
+        top: 50%;
+        left: 50%;
+        animation-delay: 4s;
+        animation-duration: 20s;
+        background: rgba(241, 196, 15, 0.08);
+      }
+
+      .particle:nth-child(4) {
+        width: 100px;
+        height: 100px;
+        top: 20%;
+        right: 15%;
+        animation-delay: 1s;
+        animation-duration: 25s;
+        background: rgba(46, 204, 113, 0.06);
+      }
+
+      .particle:nth-child(5) {
+        width: 50px;
+        height: 50px;
+        bottom: 30%;
+        left: 20%;
+        animation-delay: 3s;
+        animation-duration: 16s;
+        background: rgba(241, 196, 15, 0.1);
+      }
+
+      .particle:nth-child(6) {
+        width: 70px;
+        height: 70px;
+        top: 60%;
+        right: 25%;
+        animation-delay: 5s;
+        animation-duration: 19s;
+        background: rgba(231, 76, 60, 0.06);
+      }
+
+      @keyframes floatParticle {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0.3;
+        }
+        25% {
+          transform: translate(60px, -90px) scale(1.2);
+          opacity: 0.6;
+        }
+        50% {
+          transform: translate(120px, 30px) scale(0.8);
+          opacity: 0.4;
+        }
+        75% {
+          transform: translate(-40px, 70px) scale(1.1);
+          opacity: 0.7;
+        }
+      }
+
+      .wave-container {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1;
+        opacity: 0.25;
+      }
+
+      .wave-container svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .banner-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+      }
+
+      .banner-content .company-name {
+        font-size: 56px;
+        font-weight: 700;
+        color: #f1c40f;
+        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        margin-bottom: 10px;
+        animation: fadeInUp 1s ease;
+      }
+
+      .banner-content .owner-name {
+        font-size: 28px;
+        font-weight: 300;
+        color: #ecf0f1;
+        margin-bottom: 15px;
+        letter-spacing: 3px;
+        animation: fadeInUp 1.2s ease;
+      }
+
+      .banner-content .tagline {
+        font-size: 22px;
+        font-weight: 300;
+        color: #bdc3c7;
+        margin-bottom: 40px;
+        letter-spacing: 2px;
+        border-top: 1px solid rgba(241, 196, 15, 0.3);
+        border-bottom: 1px solid rgba(241, 196, 15, 0.3);
+        display: inline-block;
+        padding: 12px 35px;
+        animation: fadeInUp 1.4s ease;
+      }
+
+      .banner-buttons {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 1.6s ease;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .btn-whatsapp,
+      .btn-call {
+        padding: 18px 45px;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-whatsapp {
+        background: linear-gradient(135deg, #25d366, #1ebe5c);
+        color: white;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      }
+
+      .btn-whatsapp:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 8px 35px rgba(37, 211, 102, 0.6);
+      }
+
+      .btn-call {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        box-shadow: 0 4px 20px rgba(52, 152, 219, 0.4);
+      }
+
+      .btn-call:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 8px 35px rgba(52, 152, 219, 0.6);
+      }
+
+      .services {
+        padding: 80px 5%;
+        background: #f8f9fa;
+        position: relative;
+      }
+
+      .services::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><rect width="100" height="100" fill="none"/><path d="M10,10 L90,10 L90,90 L10,90 Z" stroke="%231a2a3a" stroke-width="1"/><circle cx="50" cy="50" r="20" stroke="%231a2a3a" stroke-width="1" fill="none"/></svg>');
+        background-size: 80px 80px;
+        pointer-events: none;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 40px;
+        font-weight: 700;
+        color: #1a2a3a;
+        margin-bottom: 15px;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #f1c40f, #f39c12);
+        margin: 12px auto 0;
+        border-radius: 2px;
+      }
+
+      .section-title span {
+        color: #f1c40f;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        font-size: 18px;
+        color: #7f8c8d;
+        margin-bottom: 50px;
+        font-weight: 300;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1300px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .service-box {
+        background: white;
+        border-radius: 16px;
+        padding: 35px 30px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+        transition: 0.4s;
+        border-top: 4px solid #f1c40f;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(241, 196, 15, 0.03),
+          transparent
+        );
+        pointer-events: none;
+      }
+
+      .service-box::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #f1c40f, #f39c12, #f1c40f);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+        transform-origin: left;
+      }
+
+      .service-box:hover::after {
+        transform: scaleX(1);
+      }
+
+      .service-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      }
+
+      .service-box .icon {
+        font-size: 42px;
+        color: #f1c40f;
+        margin-bottom: 20px;
+        display: inline-block;
+        background: rgba(241, 196, 15, 0.1);
+        padding: 15px;
+        border-radius: 12px;
+        transition: 0.3s;
+      }
+
+      .service-box:hover .icon {
+        transform: scale(1.1) rotate(-5deg);
+        background: rgba(241, 196, 15, 0.2);
+      }
+
+      .service-box h3 {
+        font-size: 22px;
+        font-weight: 600;
+        color: #1a2a3a;
+        margin-bottom: 15px;
+      }
+
+      .service-box .service-content {
+        color: #555;
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        min-height: 60px;
+      }
+
+      .more-details {
+        color: #f1c40f;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 22px;
+        border: 2px solid #f1c40f;
+        border-radius: 30px;
+        font-size: 14px;
+        transition: 0.3s;
+        background: transparent;
+        text-decoration: none;
+      }
+
+      .more-details:hover {
+        background: #f1c40f;
+        color: #1a2a3a;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);
+      }
+
+      .more-details.active {
+        background: #f1c40f;
+        color: #1a2a3a;
+      }
+
+      .service-detail-panel {
+        display: none;
+        margin-top: 20px;
+        padding: 25px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border-left: 4px solid #f1c40f;
+        animation: slideDown 0.4s ease;
+      }
+
+      .service-detail-panel.open {
+        display: block;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .lang-toggle-detail {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .lang-toggle-detail button {
+        padding: 6px 16px;
+        border: 2px solid #ddd;
+        border-radius: 30px;
+        background: white;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      .lang-toggle-detail button.active {
+        background: #f1c40f;
+        border-color: #f1c40f;
+        color: #1a2a3a;
+      }
+
+      .lang-toggle-detail button:hover:not(.active) {
+        border-color: #f1c40f;
+      }
+
+      .detail-lang-content {
+        display: none;
+      }
+
+      .detail-lang-content.active {
+        display: block;
+      }
+
+      .detail-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .detail-header .detail-icon {
+        font-size: 28px;
+        color: #f1c40f;
+      }
+
+      .detail-header h4 {
+        font-size: 20px;
+        color: #1a2a3a;
+      }
+
+      .detail-body p {
+        color: #555;
+        line-height: 1.7;
+        margin-bottom: 15px;
+      }
+
+      .detail-body ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 20px;
+        margin-bottom: 20px;
+      }
+
+      .detail-body ul li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #444;
+        padding: 6px 0;
+      }
+
+      .detail-body ul li i {
+        color: #f1c40f;
+        font-size: 16px;
+        min-width: 20px;
+      }
+
+      .highlight-text {
+        background: #fff8e1;
+        padding: 18px 20px;
+        border-radius: 10px;
+        border-left: 4px solid #f1c40f;
+      }
+
+      .highlight-text strong {
+        display: block;
+        font-size: 15px;
+        color: #1a2a3a;
+        margin-bottom: 8px;
+      }
+
+      .highlight-text p {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 0;
+      }
+
+      .close-detail {
+        margin-top: 18px;
+        padding: 8px 24px;
+        background: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      .close-detail:hover {
+        background: #c0392b;
+        transform: translateY(-2px);
+      }
+
+      .scroll-top {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        background: #f1c40f;
+        color: #1a2a3a;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+        z-index: 999;
+        box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);
+        border: none;
+      }
+
+      .scroll-top:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px rgba(241, 196, 15, 0.5);
+      }
+
+      .footer {
+        background: #0a141e;
+        color: #bdc3c7;
+        padding: 50px 5% 30px;
+        text-align: center;
+        border-top: 3px solid rgba(241, 196, 15, 0.15);
+      }
+
+      .footer h3 {
+        color: #f1c40f;
+        font-size: 24px;
+        margin-bottom: 5px;
+      }
+
+      .footer .owner {
+        color: #ecf0f1;
+        font-weight: 300;
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+
+      .footer .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin: 25px 0;
+      }
+
+      .footer .contact-info a {
+        color: #ecf0f1;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: 0.3s;
+        padding: 10px 20px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .footer .contact-info a:hover {
+        color: #f1c40f;
+        background: rgba(241, 196, 15, 0.08);
+        transform: translateY(-2px);
+      }
+
+      .footer .contact-info .whatsapp {
+        color: #25d366;
+      }
+
+      .footer .contact-info .whatsapp:hover {
+        color: #1ebe5c;
+        background: rgba(37, 211, 102, 0.08);
+      }
+
+      .footer .copy {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 20px;
+        margin-top: 25px;
+        font-size: 14px;
+        color: #6c7a8a;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          align-items: center;
+          gap: 15px;
+          padding: 25px 0;
+          background: rgba(26, 42, 58, 0.98);
+          border-radius: 0 0 20px 20px;
+          margin-top: 15px;
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-contact {
+          display: none;
+        }
+
+        .banner-content .company-name {
+          font-size: 34px;
+        }
+
+        .banner-content .owner-name {
+          font-size: 20px;
+        }
+
+        .banner-content .tagline {
+          font-size: 18px;
+          padding: 10px 20px;
+        }
+
+        .btn-whatsapp,
+        .btn-call {
+          padding: 14px 28px;
+          font-size: 16px;
+        }
+
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-title {
+          font-size: 30px;
+        }
+
+        .nav-logo .logo-img {
+          height: 40px;
+        }
+
+        .nav-logo h1 {
+          font-size: 18px;
+        }
+
+        .particle {
+          display: none;
+        }
+
+        .detail-body ul {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .banner-content .company-name {
+          font-size: 26px;
+        }
+
+        .banner-content .owner-name {
+          font-size: 16px;
+        }
+
+        .banner-content .tagline {
+          font-size: 15px;
+          padding: 8px 15px;
+        }
+
+        .banner-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .btn-whatsapp,
+        .btn-call {
+          width: 100%;
+          justify-content: center;
+          padding: 14px 20px;
+        }
+
+        .footer .contact-info {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .nav-logo .logo-img {
+          height: 35px;
+        }
+
+        .nav-logo h1 {
+          font-size: 15px;
+        }
+
+        .nav-logo .sub-name {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="https://wa.me/94713306364?text=Hello%20CM%20Accounting%20Solutions"
+      class="whatsapp-float"
+      target="_blank"
+      aria-label="WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+      <span class="tooltip">Chat on WhatsApp</span>
+    </a>
+
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <nav class="navbar" id="navbar">
+      <div class="nav-logo">
+        <img
+          src="src=WhatsApp Image 2026-07-25 at 7.32.12 PM.jpeg"
+          alt="CM Accounting Solutions Logo"
+          class="logo-img"
+        />
+        <div>
+          <h1>CM <span>Accounting</span></h1>
+          <span class="sub-name">Chamod Madushanka</span>
+        </div>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+
+      <div class="nav-contact">
+        <a
+          href="https://wa.me/94713306364"
+          class="whatsapp-link"
+          target="_blank"
+        >
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="tel:+94713306364" class="call-link">
+          <i class="fas fa-phone"></i> Call Now
+        </a>
+      </div>
+
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <section class="banner" id="home">
+      <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+
+      <div class="wave-container">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path
+            fill="#f8f9fa"
+            fill-opacity="0.15"
+            d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+          ></path>
+          <path
+            fill="#f8f9fa"
+            fill-opacity="0.08"
+            d="M0,192L48,176C96,160,192,128,288,128C384,128,480,160,576,176C672,192,768,192,864,176C960,160,1056,128,1152,128C1248,128,1344,160,1392,176L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+          ></path>
+        </svg>
+      </div>
+
+      <div class="banner-content">
+        <h1 class="company-name">CM Accounting Solutions</h1>
+        <p class="owner-name">Chamod Madushanka</p>
+        <div class="tagline">"Your Trusted Accounting Partner"</div>
+        <div class="banner-buttons">
+          <a
+            href="https://wa.me/94713306364"
+            class="btn-whatsapp"
+            target="_blank"
+          >
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+          <a href="tel:+94713306364" class="btn-call">
+            <i class="fas fa-phone"></i> Call Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <h2 class="section-title">Our <span>Services</span></h2>
+      <p class="section-subtitle">
+        Professional accounting solutions tailored to your business needs
+      </p>
+
+      <div class="services-grid">
+        <!-- Service 1: Accounting -->
+        <div class="service-box" id="service-accounting">
+          <div class="icon"><i class="fas fa-calculator"></i></div>
+          <h3>Accounting</h3>
+          <div class="service-content">
+            <p>
+              Comprehensive accounting services including financial statement
+              preparation, ledger management, and reconciliations.
+            </p>
+          </div>
+          <button
+            class="more-details"
+            onclick="toggleDetail('accounting', event)"
+          >
+            <i class="fas fa-chevron-down"></i> More Details
+          </button>
+          <div class="service-detail-panel" id="detail-accounting">
+            <div class="lang-toggle-detail">
+              <button
+                class="active"
+                onclick="switchDetailLang('accounting', 'en')"
+              >
+                🇬🇧 English
+              </button>
+              <button onclick="switchDetailLang('accounting', 'si')">
+                🇱🇰 සිංහල
+              </button>
+            </div>
+            <div class="detail-lang-content active" id="detail-en-accounting">
+              <div class="detail-header">
+                <span class="detail-icon"
+                  ><i class="fas fa-calculator"></i
+                ></span>
+                <h4>Accounting Services</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  Professional accounting services designed to give you a clear
+                  picture of your financial health and performance.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Financial Statement
+                    Preparation (Balance Sheet, Income Statement, Cash Flow)
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> General Ledger
+                    Management & Maintenance
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Bank Reconciliation &
+                    Account Analysis
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Accounts Payable &
+                    Receivable Management
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Trial Balance
+                    Preparation & Review
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Year-End Accounting &
+                    Adjustments
+                  </li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> Why
+                    Professional Accounting Matters</strong
+                  >
+                  <p>
+                    Accurate accounting is the backbone of any successful
+                    business. It helps you track income and expenses, make
+                    informed decisions, and maintain financial transparency for
+                    stakeholders, investors, and regulatory bodies.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-lang-content" id="detail-si-accounting">
+              <div class="detail-header">
+                <span class="detail-icon"
+                  ><i class="fas fa-calculator"></i
+                ></span>
+                <h4>ගිණුම්කරණ සේවා</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  ඔබගේ මූල්‍ය සෞඛ්‍යය සහ කාර්ය සාධනය පිළිබඳ පැහැදිලි චිත්‍රයක්
+                  ලබා දීමට නිර්මාණය කර ඇති වෘත්තීය ගිණුම්කරණ සේවා.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> මූල්‍ය ප්‍රකාශන සකස්
+                    කිරීම (ශේෂ පත්‍රය, ආදායම් ප්‍රකාශනය, මුදල් ප්‍රවාහය)
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> සාමාන්‍ය ලෙජර් කළමනාකරණය
+                    සහ නඩත්තුව
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> බැංකු ගනුදෙනු ගැලපීම සහ
+                    ගිණුම් විශ්ලේෂණය
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> ගෙවිය යුතු සහ ලැබිය යුතු
+                    ගිණුම් කළමනාකරණය
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> අත්හදා බැලීමේ ශේෂ පත්‍රය
+                    සකස් කිරීම සහ සමාලෝචනය
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> වාර්ෂික ගිණුම්කරණය සහ
+                    ගැලපීම්
+                  </li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> වෘත්තීය
+                    ගිණුම්කරණය වැදගත් වන්නේ ඇයි</strong
+                  >
+                  <p>
+                    නිවැරදි ගිණුම්කරණය ඕනෑම සාර්ථක ව්‍යාපාරයක කොඳු නාරටිය වේ. එය
+                    ආදායම් සහ වියදම් නිරීක්ෂණය කිරීමට, දැනුවත් තීරණ ගැනීමට සහ
+                    පාර්ශ්වකරුවන්ට, ආයෝජකයින්ට සහ නියාමන ආයතනවලට මූල්‍ය
+                    විනිවිදභාවය පවත්වා ගැනීමට උපකාරී වේ.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <button
+              class="close-detail"
+              onclick="toggleDetail('accounting', event)"
+            >
+              <i class="fas fa-times"></i> Close Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 2: Bookkeeping -->
+        <div class="service-box" id="service-bookkeeping">
+          <div class="icon"><i class="fas fa-book"></i></div>
+          <h3>Bookkeeping</h3>
+          <div class="service-content">
+            <p>
+              Accurate daily bookkeeping, transaction recording, and bank
+              reconciliation to keep your finances in order.
+            </p>
+          </div>
+          <button
+            class="more-details"
+            onclick="toggleDetail('bookkeeping', event)"
+          >
+            <i class="fas fa-chevron-down"></i> More Details
+          </button>
+          <div class="service-detail-panel" id="detail-bookkeeping">
+            <div class="lang-toggle-detail">
+              <button
+                class="active"
+                onclick="switchDetailLang('bookkeeping', 'en')"
+              >
+                🇬🇧 English
+              </button>
+              <button onclick="switchDetailLang('bookkeeping', 'si')">
+                🇱🇰 සිංහල
+              </button>
+            </div>
+            <div class="detail-lang-content active" id="detail-en-bookkeeping">
+              <div class="detail-header">
+                <span class="detail-icon"><i class="fas fa-book"></i></span>
+                <h4>Bookkeeping Services</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  Professional bookkeeping services to maintain accurate and
+                  up-to-date financial records.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Daily Transaction
+                    Recording & Management
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Bank Reconciliation
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Accounts Payable &
+                    Receivable
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Expense Tracking &
+                    Categorization
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Financial Record
+                    Maintenance
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Monthly & Quarterly
+                    Reports
+                  </li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> Why
+                    Professional Bookkeeping Matters</strong
+                  >
+                  <p>
+                    Bookkeeping is the foundation of financial management.
+                    Proper bookkeeping ensures your financial records are
+                    accurate, organized, and ready for tax preparation, audits,
+                    and business planning.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-lang-content" id="detail-si-bookkeeping">
+              <div class="detail-header">
+                <span class="detail-icon"><i class="fas fa-book"></i></span>
+                <h4>පොත් තබාගැනීම් සේවා</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  නිවැරදි සහ යාවත්කාලීන මූල්‍ය වාර්තා පවත්වා ගැනීමට වෘත්තීය පොත්
+                  තබාගැනීම් සේවා.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> දෛනික ගනුදෙනු වාර්තා
+                    කිරීම සහ කළමනාකරණය
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> බැංකු ගනුදෙනු ගැලපීම
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> ගෙවිය යුතු සහ ලැබිය යුතු
+                    ගිණුම්
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> වියදම් නිරීක්ෂණය සහ
+                    වර්ගීකරණය
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> මූල්‍ය වාර්තා නඩත්තු
+                    කිරීම
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> මාසික සහ කාර්තුමය වාර්තා
+                  </li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> වෘත්තීය
+                    පොත් තබාගැනීම් වැදගත් වන්නේ ඇයි</strong
+                  >
+                  <p>
+                    පොත් තබාගැනීම් මූල්‍ය කළමනාකරණයේ පදනම වේ. නිසි පොත්
+                    තබාගැනීම් මගින් ඔබගේ මූල්‍ය වාර්තා නිවැරදි, පිළිවෙළකට සහ බදු
+                    සකස් කිරීම, විගණන සහ ව්‍යාපාර සැලසුම්කරණය සඳහා සූදානම් බව
+                    සහතික කරයි.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <button
+              class="close-detail"
+              onclick="toggleDetail('bookkeeping', event)"
+            >
+              <i class="fas fa-times"></i> Close Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 3: Tax Services -->
+        <div class="service-box" id="service-tax">
+          <div class="icon"><i class="fas fa-file-invoice-dollar"></i></div>
+          <h3>Tax Services</h3>
+          <div class="service-content">
+            <p>Expert tax compliance and tax service.</p>
+          </div>
+          <button class="more-details" onclick="toggleDetail('tax', event)">
+            <i class="fas fa-chevron-down"></i> More Details
+          </button>
+          <div class="service-detail-panel" id="detail-tax">
+            <div class="lang-toggle-detail">
+              <button class="active" onclick="switchDetailLang('tax', 'en')">
+                🇬🇧 English
+              </button>
+              <button onclick="switchDetailLang('tax', 'si')">🇱🇰 සිංහල</button>
+            </div>
+            <div class="detail-lang-content active" id="detail-en-tax">
+              <div class="detail-header">
+                <span class="detail-icon"
+                  ><i class="fas fa-file-invoice-dollar"></i
+                ></span>
+                <h4>Tax Services</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  Expert tax solutions to minimize your tax liability while
+                  ensuring full compliance with tax laws.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Tax Planning & Strategy
+                    Development
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Tax Return Preparation
+                    (Individual & Business)
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Tax Compliance &
+                    Regulatory Filing
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> VAT & GST Services
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Corporate Tax Planning &
+                    Preparation
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Tax Audit Support &
+                    Representation
+                  </li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> Why Tax
+                    Planning Matters</strong
+                  >
+                  <p>
+                    Proper tax planning helps you legally minimize your tax
+                    burden, avoid penalties, and optimize your financial
+                    position. We stay updated with the latest tax laws to ensure
+                    you get the best possible tax outcomes.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-lang-content" id="detail-si-tax">
+              <div class="detail-header">
+                <span class="detail-icon"
+                  ><i class="fas fa-file-invoice-dollar"></i
+                ></span>
+                <h4>බදු සේවා</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  බදු නීති සමඟ සම්පූර්ණ අනුකූලතාව සහතික කරන අතරම ඔබගේ බදු බර අවම
+                  කිරීමට විශේෂඥ බදු විසඳුම්.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> බදු සැලසුම් සහ උපාය
+                    මාර්ග සංවර්ධනය
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> බදු ආපසු ගෙවීම් සකස්
+                    කිරීම (පුද්ගලික සහ ව්‍යාපාරික)
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> බදු අනුකූලතාව සහ නියාමන
+                    ගොනු කිරීම
+                  </li>
+                  <li><i class="fas fa-check-circle"></i> VAT සහ GST සේවා</li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> ආයතනික බදු සැලසුම් සහ
+                    සකස් කිරීම
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> බදු විගණන සහාය සහ
+                    නියෝජනය
+                  </li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> බදු
+                    සැලසුම් වැදගත් වන්නේ ඇයි</strong
+                  >
+                  <p>
+                    නිසි බදු සැලසුම් මගින් ඔබගේ බදු බර නීත්‍යානුකූලව අවම කර
+                    ගැනීමට, දඩ මුදල් වළක්වා ගැනීමට සහ ඔබගේ මූල්‍ය තත්ත්වය
+                    ප්‍රශස්ත කිරීමට උපකාරී වේ. හොඳම බදු ප්‍රතිඵල ලබා ගැනීම සඳහා
+                    අපි නවතම බදු නීති සමඟ යාවත්කාලීනව සිටිමු.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <button class="close-detail" onclick="toggleDetail('tax', event)">
+              <i class="fas fa-times"></i> Close Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 4: Payroll -->
+        <div class="service-box" id="service-payroll">
+          <div class="icon"><i class="fas fa-users"></i></div>
+          <h3>Payroll</h3>
+          <div class="service-content">
+            <p>Efficient payroll processing.</p>
+          </div>
+          <button class="more-details" onclick="toggleDetail('payroll', event)">
+            <i class="fas fa-chevron-down"></i> More Details
+          </button>
+          <div class="service-detail-panel" id="detail-payroll">
+            <div class="lang-toggle-detail">
+              <button
+                class="active"
+                onclick="switchDetailLang('payroll', 'en')"
+              >
+                🇬🇧 English
+              </button>
+              <button onclick="switchDetailLang('payroll', 'si')">
+                🇱🇰 සිංහල
+              </button>
+            </div>
+            <div class="detail-lang-content active" id="detail-en-payroll">
+              <div class="detail-header">
+                <span class="detail-icon"><i class="fas fa-users"></i></span>
+                <h4>Payroll Services</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  Efficient and accurate payroll processing services to ensure
+                  your employees are paid correctly and on time.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Employee Salary & Wage
+                    Processing
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Statutory Deductions
+                    (EPF, ETF, PAYE)
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Payroll Tax Compliance
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Employee Benefits
+                    Management
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Payroll Reporting &
+                    Analytics
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Year-End Payroll
+                    Processing
+                  </li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> Why
+                    Professional Payroll Matters</strong
+                  >
+                  <p>
+                    Accurate payroll processing is essential for employee
+                    satisfaction and legal compliance. Errors in payroll can
+                    lead to unhappy employees, legal issues, and financial
+                    penalties.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-lang-content" id="detail-si-payroll">
+              <div class="detail-header">
+                <span class="detail-icon"><i class="fas fa-users"></i></span>
+                <h4>වැටුප් සේවා</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  ඔබගේ සේවකයින් නිවැරදිව සහ නියමිත වේලාවට ගෙවන බව සහතික කිරීම
+                  සඳහා කාර්යක්ෂම සහ නිවැරදි වැටුප් සැකසුම් සේවා.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> සේවක වැටුප් සහ වේතන
+                    සැකසීම
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> නීතිමය අඩු කිරීම් (EPF,
+                    ETF, PAYE)
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> වැටුප් බදු අනුකූලතාව
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> සේවක ප්‍රතිලාභ කළමනාකරණය
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> වැටුප් වාර්තාකරණය සහ
+                    විශ්ලේෂණ
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> වාර්ෂික අවසාන වැටුප්
+                    සැකසීම
+                  </li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> වෘත්තීය
+                    වැටුප් සැකසීම වැදගත් වන්නේ ඇයි</strong
+                  >
+                  <p>
+                    නිවැරදි වැටුප් සැකසීම සේවක තෘප්තිය සහ නීතිමය අනුකූලතාව සඳහා
+                    අත්‍යවශ්‍ය වේ. වැටුප් සැකසීමේ දෝෂ අසතුටුදායක සේවකයින්,
+                    නීතිමය ගැටලු සහ මූල්‍ය දඩ මුදල් වලට හේතු විය හැක.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <button
+              class="close-detail"
+              onclick="toggleDetail('payroll', event)"
+            >
+              <i class="fas fa-times"></i> Close Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 5: Financial Reports -->
+        <div class="service-box" id="service-reports">
+          <div class="icon"><i class="fas fa-chart-pie"></i></div>
+          <h3>Financial Reports</h3>
+          <div class="service-content">
+            <p>Custom financial reports.</p>
+          </div>
+          <button class="more-details" onclick="toggleDetail('reports', event)">
+            <i class="fas fa-chevron-down"></i> More Details
+          </button>
+          <div class="service-detail-panel" id="detail-reports">
+            <div class="lang-toggle-detail">
+              <button
+                class="active"
+                onclick="switchDetailLang('reports', 'en')"
+              >
+                🇬🇧 English
+              </button>
+              <button onclick="switchDetailLang('reports', 'si')">
+                🇱🇰 සිංහල
+              </button>
+            </div>
+            <div class="detail-lang-content active" id="detail-en-reports">
+              <div class="detail-header">
+                <span class="detail-icon"
+                  ><i class="fas fa-chart-pie"></i
+                ></span>
+                <h4>Financial Reports</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  Customized financial reports and analysis to provide deep
+                  insights into your business performance.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Balance Sheet
+                    Preparation
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Income Statement
+                    Analysis
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Cash Flow Statements
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Financial Performance
+                    Analysis
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Customized Business
+                    Reports
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Budgeting & Forecasting
+                  </li>
+                  <li><i class="fas fa-check-circle"></i> Variance Analysis</li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> Why
+                    Financial Reports Matter</strong
+                  >
+                  <p>
+                    Financial reports provide a clear picture of your business's
+                    financial health. They help you make informed decisions,
+                    attract investors, and plan for growth. Without accurate
+                    financial reports, you're operating in the dark.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="detail-lang-content" id="detail-si-reports">
+              <div class="detail-header">
+                <span class="detail-icon"
+                  ><i class="fas fa-chart-pie"></i
+                ></span>
+                <h4>මූල්‍ය වාර්තා</h4>
+              </div>
+              <div class="detail-body">
+                <p>
+                  ඔබගේ ව්‍යාපාර කාර්ය සාධනය පිළිබඳ ගැඹුරු අවබෝධයක් ලබා දීම සඳහා
+                  අභිරුචිකරණය කළ මූල්‍ය වාර්තා සහ විශ්ලේෂණ.
+                </p>
+                <ul>
+                  <li>
+                    <i class="fas fa-check-circle"></i> ශේෂ පත්‍රය සකස් කිරීම
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> ආදායම් ප්‍රකාශන
+                    විශ්ලේෂණය
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> මුදල් ප්‍රවාහ ප්‍රකාශන
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> මූල්‍ය කාර්ය සාධන
+                    විශ්ලේෂණය
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> අභිරුචිකරණය කළ ව්‍යාපාර
+                    වාර්තා
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> අයවැයකරණය සහ පුරෝකථනය
+                  </li>
+                  <li><i class="fas fa-check-circle"></i> විචලන විශ්ලේෂණය</li>
+                </ul>
+                <div class="highlight-text">
+                  <strong
+                    ><i class="fas fa-star" style="color: #f1c40f"></i> මූල්‍ය
+                    වාර්තා වැදගත් වන්නේ ඇයි</strong
+                  >
+                  <p>
+                    මූල්‍ය වාර්තා ඔබගේ ව්‍යාපාරයේ මූල්‍ය සෞඛ්‍යය පිළිබඳ පැහැදිලි
+                    චිත්‍රයක් සපයයි. ඒවා ඔබට දැනුවත් තීරණ ගැනීමට, ආයෝජකයින්
+                    ආකර්ෂණය කර ගැනීමට සහ වර්ධනය සඳහා සැලසුම් කිරීමට උපකාරී වේ.
+                    නිවැරදි මූල්‍ය වාර්තා නොමැතිව, ඔබ අන්ධ ලෙස ක්‍රියාත්මක වේ.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <button
+              class="close-detail"
+              onclick="toggleDetail('reports', event)"
+            >
+              <i class="fas fa-times"></i> Close Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" id="footer">
+      <h3>CM Accounting Solutions</h3>
+      <p class="owner">Chamod Madushanka</p>
+      <p style="font-weight: 300; margin-bottom: 15px">
+        Your Trusted Accounting Partner
+      </p>
+      <div class="contact-info">
+        <a href="https://wa.me/94713306364" target="_blank" class="whatsapp">
+          <i class="fab fa-whatsapp"></i> 071 330 6364
+        </a>
+        <a href="https://wa.me/94764635887" target="_blank" class="whatsapp">
+          <i class="fab fa-whatsapp"></i> 076 463 5887
+        </a>
+        <a href="tel:+94713306364">
+          <i class="fas fa-phone"></i> 071 330 6364
+        </a>
+        <a href="mailto:madhshankachamod@gmail.com">
+          <i class="fas fa-envelope"></i> Email
+        </a>
+      </div>
+      <div class="copy">
+        &copy; 2025 CM Accounting Solutions | All Rights Reserved
+      </div>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        const navLinks = document.getElementById("navLinks");
+        const hamburger = document.getElementById("hamburger");
+        navLinks.classList.toggle("active");
+        hamburger.classList.toggle("active");
+      }
+
+      function toggleDetail(service, event) {
+        const panel = document.getElementById("detail-" + service);
+        const button = event.currentTarget;
+        const isOpen = panel.classList.contains("open");
+
+        // Close all other open panels
+        document
+          .querySelectorAll(".service-detail-panel")
+          .forEach((p) => p.classList.remove("open"));
+        document
+          .querySelectorAll(".more-details")
+          .forEach((b) => b.classList.remove("active"));
+
+        if (!isOpen) {
+          panel.classList.add("open");
+          button.classList.add("active");
+          button.innerHTML = '<i class="fas fa-chevron-up"></i> Less Details';
+        } else {
+          panel.classList.remove("open");
+          button.classList.remove("active");
+          button.innerHTML = '<i class="fas fa-chevron-down"></i> More Details';
+        }
+      }
+
+      function switchDetailLang(service, lang) {
+        const parent = document.getElementById("detail-" + service);
+        const buttons = parent.querySelectorAll(".lang-toggle-detail button");
+        const contents = parent.querySelectorAll(".detail-lang-content");
+
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        contents.forEach((c) => c.classList.remove("active"));
+
+        const activeBtn = parent.querySelector(
+          `.lang-toggle-detail button[onclick*="'${lang}'"]`,
+        );
+        if (activeBtn) activeBtn.classList.add("active");
+
+        const activeContent = document.getElementById(
+          "detail-" + lang + "-" + service,
+        );
+        if (activeContent) activeContent.classList.add("active");
+      }
+
+      window.addEventListener("scroll", function () {
+        const navbar = document.getElementById("navbar");
+        const scrollTopBtn = document.getElementById("scrollTop");
+
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+
+        if (window.scrollY > 300) {
+          scrollTopBtn.style.display = "flex";
+        } else {
+          scrollTopBtn.style.display = "none";
+        }
+      });
+
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("navLinks").classList.remove("active");
+          document.getElementById("hamburger").classList.remove("active");
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const offsetTop = target.offsetTop - 80;
+            window.scrollTo({ top: offsetTop, behavior: "smooth" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
